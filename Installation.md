@@ -30,7 +30,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup\setup-windows.ps1 -Yes
 
 | Windows | Linux | Effect |
 |---|---|---|
-| `-Yes` | `--yes` | Non-interactive: accepts every default (PIN `1234`, port `3000`, demo content yes, firewall yes) |
+| `-Yes` | `--yes` | Non-interactive: accepts every default (PIN `1234`, port `3000`, demo content yes, firewall yes, cloudflared yes) |
 | `-NoSeed` | `--no-seed` | Doesn't load the demo content |
 | `-Dev` | `--dev` | Skips the production build (for development with `npm run dev`) |
 
@@ -54,8 +54,9 @@ The start scripts (`start-windows.bat`, `start-linux.sh`) take these options:
 | 4. Database | Runs the migrations, then asks whether to load the demo content | `npm run db:migrate` then `npm run seed` |
 | 5. Build | Production build (skipped with `-Dev` / `--dev`) | `npm run build` |
 | 6. Firewall | Windows: adds an inbound rule for the port on the **Private** profile (asks, then shows an administrator prompt). Linux: `ufw allow` or `firewall-cmd --add-port` if one of them is active | See [Troubleshooting](Troubleshooting#phones-cant-connect) |
-| 7. Git hooks | `git config core.hooksPath .githooks` | Same command |
-| 8. URLs | Prints the dashboard, admin and player URLs for every LAN address | — |
+| 7. cloudflared | If it's missing, offers to install it for the [tunnel](Running-a-Game#players-on-other-networks): `winget install Cloudflare.cloudflared` on Windows; on Linux, Cloudflare's release binary to `/usr/local/bin` (sudo) | Same, or skip it if every player is on the Wi‑Fi |
+| 8. Git hooks | `git config core.hooksPath .githooks` | Same command |
+| 9. URLs | Prints the dashboard, admin and player URLs for every LAN address | — |
 
 Then start the server with the start script, or by hand:
 
