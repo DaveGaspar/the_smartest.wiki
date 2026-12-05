@@ -37,6 +37,13 @@ powershell -ExecutionPolicy Bypass -File scripts\setup\setup-windows.ps1 -Yes
 Setup is safe to re-run: it keeps an existing `.env`, doesn't duplicate demo content and doesn't add
 the firewall rule twice. It always asks before installing anything or using administrator/sudo rights.
 
+The start scripts (`start-windows.bat`, `start-linux.sh`) take these options:
+
+| Option | Effect |
+|---|---|
+| `--open` | Also opens the dashboard in the default browser |
+| `--no-tunnel` | Doesn't start the Cloudflare tunnel for players on other networks (see [Players on other networks](Running-a-Game#players-on-other-networks)) |
+
 ## What setup does (and how to do it by hand)
 
 | Step | Script does | Manual equivalent |

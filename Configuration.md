@@ -10,7 +10,8 @@ Created by the setup script from `.env.example`. Restart the server after changi
 | `ADMIN_PIN` | `1234` | PIN for `/admin`. Once you change the PIN in Admin → Settings, that one wins and this value is ignored. |
 | `DATA_DIR` | `./data` | Where the database (`game.db`), media (`uploads/`) and the token key live. Relative paths are relative to `apps/server`. |
 | `CLIENT_PORT` | `5173` | Development only: the Vite dev server port. |
-| `PUBLIC_URL` | empty | The address players open when they are not on your Wi‑Fi, e.g. a tunnel. When set, the QR codes and the join address show it instead of the laptop's LAN address. See [Players on other networks](Running-a-Game#players-on-other-networks). |
+| `PUBLIC_URL` | empty | A fixed address players open when they are not on your Wi‑Fi, e.g. a named tunnel with your own domain. When set, the start scripts don't start a quick tunnel, and the QR codes and the join address show it instead of the laptop's LAN address. See [Players on other networks](Running-a-Game#players-on-other-networks). |
+| `TUNNEL` | empty | `1` starts a Cloudflare quick tunnel with the server and uses its address as `PUBLIC_URL`. Needs `cloudflared`; skipped while the admin PIN is the default. The start scripts set it unless you pass `--no-tunnel`. |
 
 Real environment variables override `.env`.
 

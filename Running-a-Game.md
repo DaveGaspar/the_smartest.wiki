@@ -57,28 +57,29 @@ on every device except the laptop itself.
 
 ## Players on other networks
 
-Players normally join over the laptop's Wi‑Fi. To let them join from mobile data or any other network,
-put the server on the internet with a free Cloudflare Quick Tunnel.
-The laptop needs an internet connection; the game, database and uploads stay on the laptop.
+Players normally join over the laptop's Wi‑Fi. The start scripts also put the game on the internet
+through a free Cloudflare Quick Tunnel, so players can join from mobile data or any other network.
+The game, database and uploads stay on the laptop.
 
 1. Install `cloudflared` once. Windows: `winget install --id Cloudflare.cloudflared`.
    Linux: install the `cloudflared` package from Cloudflare's downloads page.
-2. Start the tunnel and leave the window open:
-   `cloudflared tunnel --url http://localhost:3000` (use your `PORT`). It prints an address like
-   `https://some-random-words.trycloudflare.com`. The address is new every time you start it.
-3. Put that address in `.env` as `PUBLIC_URL=https://some-random-words.trycloudflare.com` and start the
-   server with the start script (not `npm run dev`). The startup output shows it under
-   *Players from anywhere*.
-4. The lobby QR code, the corner QR code and the join address in the lobby panel of Live control
-   now show the public address. The dashboard and admin can stay on `localhost`.
+2. **Change the admin PIN** from `1234`. The tunnel puts `/admin` on the internet, so it doesn't start
+   while the PIN is still the default. Login attempts are rate-limited per visitor IP address.
+3. Start the game with the start script as usual. A few seconds after the LAN addresses, the console
+   prints `Tunnel ready. Players from anywhere (shown in the QR code): https://….trycloudflare.com/play`.
+   The lobby QR code, the corner QR code and the join address in Live control switch to it by
+   themselves. The address is new every time you start.
 
-Before the event:
+Good to know:
 
-- **Change the admin PIN.** Through the tunnel, `/admin` can be reached from the internet. Login
-  attempts are rate-limited per visitor IP address.
+- No internet, or `cloudflared` not installed: the console says so and players join over the Wi‑Fi as
+  before. To skip the tunnel on purpose, start with `--no-tunnel`.
+- If the console says `cloudflared stopped`, players on other networks are cut off. Restarting the
+  start script gives a new address, and once the game has started, phones that joined through the old
+  address can't get back in (joining is only open in the lobby). For an important event, use a fixed
+  address (last point below).
 - Clear the Wi‑Fi hint in Admin → Settings if players don't need the network name.
 - Quick tunnels are meant for testing: there is no uptime guarantee and they allow 200 requests at
   once, which is plenty for 12 players. A phone that drops reconnects by itself.
-- For an address that never changes, use a named Cloudflare tunnel with your own domain and set
-  `PUBLIC_URL` once.
-- Leave `PUBLIC_URL` empty to go back to the LAN address.
+- For an address that never changes, set up a named Cloudflare tunnel with your own domain and put its
+  address in `.env` as `PUBLIC_URL`. The start scripts then don't start a quick tunnel.
