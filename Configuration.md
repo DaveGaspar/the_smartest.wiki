@@ -10,6 +10,7 @@ Created by the setup script from `.env.example`. Restart the server after changi
 | `ADMIN_PIN` | `1234` | PIN for `/admin`. Once you change the PIN in Admin → Settings, that one wins and this value is ignored. |
 | `DATA_DIR` | `./data` | Where the database (`game.db`), media (`uploads/`) and the token key live. Relative paths are relative to `apps/server`. |
 | `CLIENT_PORT` | `5173` | Development only: the Vite dev server port. |
+| `PUBLIC_URL` | empty | The address players open when they are not on your Wi‑Fi, e.g. a tunnel. When set, the QR codes and the join address show it instead of the laptop's LAN address. See [Players on other networks](Running-a-Game#players-on-other-networks). |
 
 Real environment variables override `.env`.
 
