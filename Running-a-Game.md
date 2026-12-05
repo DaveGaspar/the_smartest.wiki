@@ -61,9 +61,10 @@ Players normally join over the laptop's Wi‑Fi. The start scripts also put the 
 through a free Cloudflare Quick Tunnel, so players can join from mobile data or any other network.
 The game, database and uploads stay on the laptop.
 
-1. Install `cloudflared` once. The setup script offers to do it; by hand it's
-   `winget install --id Cloudflare.cloudflared` on Windows, or the `cloudflared-linux-*` binary from
-   Cloudflare's GitHub releases on Linux.
+1. `cloudflared` gets installed by the setup script, or by the start script the first time if it's
+   missing (Windows: winget, may show an administrator prompt; Linux: `~/.local/bin`, no sudo). By hand:
+   `winget install --id Cloudflare.cloudflared`, or the `cloudflared-linux-*` binary from Cloudflare's
+   GitHub releases.
 2. **Change the admin PIN** from `1234`. The tunnel puts `/admin` on the internet, so it doesn't start
    while the PIN is still the default. Login attempts are rate-limited per visitor IP address.
 3. Start the game with the start script as usual. A few seconds after the LAN addresses, the console

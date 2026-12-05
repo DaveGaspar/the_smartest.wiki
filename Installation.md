@@ -44,6 +44,8 @@ The start scripts (`start-windows.bat`, `start-linux.sh`) take these options:
 | `--open` | Also opens the dashboard in the default browser |
 | `--no-tunnel` | Doesn't start the Cloudflare tunnel for players on other networks (see [Players on other networks](Running-a-Game#players-on-other-networks)) |
 
+Without `--no-tunnel`, the start scripts first install `cloudflared` if it's missing, the same way setup does.
+
 ## What setup does (and how to do it by hand)
 
 | Step | Script does | Manual equivalent |
@@ -54,7 +56,7 @@ The start scripts (`start-windows.bat`, `start-linux.sh`) take these options:
 | 4. Database | Runs the migrations, then asks whether to load the demo content | `npm run db:migrate` then `npm run seed` |
 | 5. Build | Production build (skipped with `-Dev` / `--dev`) | `npm run build` |
 | 6. Firewall | Windows: adds an inbound rule for the port on the **Private** profile (asks, then shows an administrator prompt). Linux: `ufw allow` or `firewall-cmd --add-port` if one of them is active | See [Troubleshooting](Troubleshooting#phones-cant-connect) |
-| 7. cloudflared | If it's missing, offers to install it for the [tunnel](Running-a-Game#players-on-other-networks): `winget install Cloudflare.cloudflared` on Windows; on Linux, Cloudflare's release binary to `/usr/local/bin` (sudo) | Same, or skip it if every player is on the Wi‑Fi |
+| 7. cloudflared | If it's missing, offers to install it for the [tunnel](Running-a-Game#players-on-other-networks): `winget install Cloudflare.cloudflared` on Windows; on Linux, Cloudflare's release binary to `~/.local/bin` (no sudo) | Same, or skip it if every player is on the Wi‑Fi |
 | 8. Git hooks | `git config core.hooksPath .githooks` | Same command |
 | 9. URLs | Prints the dashboard, admin and player URLs for every LAN address | — |
 
